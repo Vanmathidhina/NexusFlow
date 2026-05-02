@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables - NEVER commit secrets
+.env
+.env.local
+.env.production
+.env.*.local
+frontend/.env
+frontend/.env.local
+backend/.env
+
+# Firebase service account keys
+*-firebase-adminsdk-*.json
+serviceAccountKey.json
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
