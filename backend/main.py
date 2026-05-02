@@ -38,10 +38,22 @@ class AIRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "NexusFlow API is running"}
+    """
+    Health check endpoint.
+    Returns the current status of the NexusFlow API.
+    """
+    return {"status": "online", "message": "NexusFlow API is running"}
 
 @app.post("/api/ai/generate-tasks")
 async def generate_tasks(request: AIRequest):
+    """
+    AI Task Generation endpoint.
+    Uses Google Gemini Pro to generate structured project tasks 
+    from a user-provided text prompt.
+    """
+    if not request.prompt or len(request.prompt) < 5:
+        raise HTTPException(status_code=400, detail="Project description is too short.")
+
     if not GEMINI_API_KEY:
         return {"response": "Gemini API key not configured. Here are some default tasks:\n- Set up project\n- Design UI\n- Implement Backend"}
     

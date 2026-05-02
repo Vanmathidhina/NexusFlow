@@ -17,6 +17,11 @@ const MOCK_PROJECTS = [
   { id: 3, name: 'Mobile', color: '#10b981' },
 ];
 
+/**
+ * DashboardPage Component
+ * Handles the main project management interface including Kanban, 
+ * Task List, and AI Assistant integration.
+ */
 export default function DashboardPage() {
   const [tasks, setTasks] = useState([]);
   const [user, setUser] = useState(null);
@@ -159,17 +164,25 @@ export default function DashboardPage() {
       </aside>
 
       <main className="dashboard-main">
-        <header className="dash-topbar">
+        <header className="dash-topbar" role="banner">
           <div className="dash-topbar-left">
-            <h1 className="dash-page-title">Dashboard</h1>
+            <h1 className="dash-page-title">Project Workspace</h1>
             <span className="dash-date">{new Date().toLocaleDateString()}</span>
           </div>
           <div className="dash-topbar-right">
-            <button className="btn btn-secondary" onClick={() => setShowNewTask(true)}>
+            <button 
+              className="btn btn-secondary" 
+              onClick={() => setShowNewTask(true)}
+              aria-label="Create a new task"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14"/></svg>
               New Task
             </button>
-            <button className="btn btn-primary" onClick={() => setShowAIPanel(!showAIPanel)}>
+            <button 
+              className="btn btn-primary" 
+              onClick={() => setShowAIPanel(!showAIPanel)}
+              aria-label="Toggle Gemini AI Assistant"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93"/><circle cx="12" cy="12" r="10"/></svg>
               AI Assistant
             </button>
