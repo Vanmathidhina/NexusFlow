@@ -28,13 +28,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    return response
+
 # Gemini Configuration
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
 
+from pydantic import BaseModel, Field, StringConstraints
+from typing import Annotated
+
 class AIRequest(BaseModel):
-    prompt: str
+    prompt: Annotated[str, StringConstraints(min_length=5, max_length=1000, strip_whitespace=True)] = Field(
+        ..., 
+        description="The project description to generate tasks for."
+    )
 
 @app.get("/")
 async def root():
